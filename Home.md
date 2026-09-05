@@ -5,6 +5,7 @@ This wiki documents the **LiYangChem fork of Docear-Desktop** — a Freeplane-ba
 ## Pages
 
 * [**Build, Runtime and Architecture**](Build,-Runtime-and-Architecture) — required toolchain, runtime requirements, OSGi bundle layering, module-by-module responsibilities. Start here if you are new to the codebase.
+* [**UI Modernization & Flamingo Internals**](UI-Modernization-and-Flamingo-Internals) — the Docear UI scaling system, Flamingo ribbon/icon internals (icon pipeline, taskbar layout, band width allocation, resize policies), and the UI verification techniques used while rebuilding it.
 
 ## Repository
 
