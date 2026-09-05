@@ -13,4 +13,4 @@ This wiki documents the **LiYangChem fork of Docear-Desktop** — a Freeplane-ba
 
 ## Fork maintainer
 
-LiYang (李洋) — see README on the repository root for contact.
+See the README on the repository root for contact information.
