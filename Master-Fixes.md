@@ -9,6 +9,7 @@ bdcdf8a4  Docear-Mod 1.2.2 baseline (Win11 UI, metadata, version 1.2.2)
   └─ 19e1c97   ChemDraw clipboard transparent-PNG fix (6 files)
        └─ 2bcc8714  Metadata completeness (3 sources + full metadata lib)
             └─ 298b45f  Metadata extractor dialog: larger size + size persistence
+                 └─ 3352fdb  Entry text stays black when selected
 ```
 
 ## 1. ChemDraw clipboard fix (`19e1c97`)
@@ -48,6 +49,17 @@ Changes:
 * `MetaDataExtractorPage` now restores a persisted dialog size on open: default `1040×760`, clamped to 90% width / 85% height of the screen (min 640×480) so the resize borders always stay reachable.
 * `Wizard.getDialogSize()` exposes the real dialog bounds.
 * `MetaDataAction.showDialog()` persists the final size (including manual drags) via `ResourceController` keys `docear_metadata_extractor_dialog_width/height` — the size survives restarts and is restored on next open.
+
+## 4. Entry selection readability (`3352fdb`)
+
+In the same dialog, the entry text turned white (the LaF selection foreground inherited from `DefaultListCellRenderer`) when a row was selected, which was unreadable on the highlight background.
+
+Fix in `BibtexEntryListCellRenderer` (single renderer serves both the fetched-results list and the XMP list):
+
+* the preview HTML is wrapped in `<html><body style="color:black">` so the HTML rendering layer always paints black text, including the `<b>`-prefixed preview layout content;
+* `label.setForeground(Color.BLACK)` as a component-level safeguard.
+
+The selection highlight background itself is unchanged.
 
 ## Build
 
